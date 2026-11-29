@@ -1,0 +1,59 @@
+name: Build Kernel Sony
+
+permissions:
+  contents: read
+
+on:
+  workflow_call:
+
+jobs:
+  # Sony
+  build-sony-xperiaxz2-los22-a15:
+    name: "Sony Xperia XZ2 (LineageOS 22.2 A15)"
+    uses: ./.github/workflows/build-sony-xperiaxz2-los22-a15.yml
+    secrets: inherit
+
+  build-sony-xperiaxz2compact-los22-a15:
+    name: "Sony Xperia XZ2 Compact (LineageOS 22.2 A15)"
+    uses: ./.github/workflows/build-sony-xperiaxz2compact-los22-a15.yml
+    secrets: inherit
+
+  build-sony-xperiaxz2premium-los22-a15:
+    name: "Sony Xperia XZ2 Premium (LineageOS 22.2 A15)"
+    uses: ./.github/workflows/build-sony-xperiaxz2premium-los22-a15.yml
+    secrets: inherit
+
+  build-sony-xperiaxz3-los22-a15:
+    name: "Sony Xperia XZ3 (LineageOS 22.2 A15)"
+    uses: ./.github/workflows/build-sony-xperiaxz3-los22-a15.yml
+    secrets: inherit
+
+  build-sony-xperiaxa2-los24-a17:
+    name: "Sony Xperia XA2 (LineageOS 24.0 A17)"
+    uses: ./.github/workflows/build-sony-xperiaxa2-los24-a17.yml
+    secrets: inherit
+
+  build-sony-xperiaxa2plus-los24-a17:
+    name: "Sony Xperia XA2 Plus (LineageOS 24.0 A17)"
+    uses: ./.github/workflows/build-sony-xperiaxa2plus-los24-a17.yml
+    secrets: inherit
+
+  build-sony-xperiaxa2ultra-los24-a17:
+    name: "Sony Xperia XA2 Ultra (LineageOS 24.0 A17)"
+    uses: ./.github/workflows/build-sony-xperiaxa2ultra-los24-a17.yml
+    secrets: inherit
+
+  build-sony-xperia10-los24-a17:
+    name: "Sony Xperia 10 (LineageOS 24.0 A17)"
+    uses: ./.github/workflows/build-sony-xperia10-los24-a17.yml
+    secrets: inherit
+
+  build-sony-xperia1ii-los24-a17:
+    name: "Sony Xperia 1 II (LineageOS 24.0 A17)"
+    uses: ./.github/workflows/build-sony-xperia1ii-los24-a17.yml
+    secrets: inherit
+
+  build-sony-xperia5ii-los24-a17:
+    name: "Sony Xperia 5 II (LineageOS 24.0 A17)"
+    uses: ./.github/workflows/build-sony-xperia5ii-los24-a17.yml
+    secrets: inherit

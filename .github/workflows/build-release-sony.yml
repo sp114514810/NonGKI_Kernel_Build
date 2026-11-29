@@ -1,0 +1,122 @@
+name: Build and Release Kernel Sony
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      build-kernel:
+        description: 'Build Kernel ?'
+        required: true
+        type: boolean
+        default: true
+      release-kernel:
+        description: 'Release Kernel ?'
+        required: true
+        type: boolean
+        default: true
+#  schedule:
+#    - cron: '0 3 * * 3'
+
+jobs:
+  build-kernel:
+    name: "Step Build Kernel"
+    uses: ./.github/workflows/build-kernel-sony.yml
+    secrets: inherit
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.build-kernel)
+
+  release-kernel:
+    name: "Step Release Kernel"
+    runs-on: ubuntu-latest
+    needs:
+      - build-kernel
+    permissions:
+      contents: write
+    if: ${{ !failure() && !cancelled() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.release-kernel)) }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_NAME: "Sony Xperia Pre-built"
+      RELEASE_NOTES: |
+        Below is the codename reference table. Please select the image or archive you need based on this table.
+
+        | Device Name | Codename | Kernel | System | Android | Method | KernelSU | SUSFS | Re:Kernel | BBG | NoMount |
+        |----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|
+        | Sony Xperia XZ2 | akari | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia XZ2 Compact | xz2c | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia XZ2 Premium | aurora | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia XZ3 | akatsuki | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia XA2 | pioneer | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia XA2 Plus | voyager | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia XA2 Ultra | discovery | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia 10 | kirin | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia 1 II | pdx203 | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia 5 II | pdx206 | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+
+        - Specific device information: [Supported List](Supported_list.md).
+        - The KernelSU version is for reference only. It is normal for the KernelSU version embedded in SUSFS to be lower.
+
+    steps:
+      - name: Download Artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: ./downloaded-artifacts
+          merge-multiple: true
+          skip-decompress: true
+
+      - name: Verify Artifacts
+        run: |
+          shopt -s nullglob
+          FILES=()
+          for file in ./downloaded-artifacts/*; do
+            if [ -f "$file" ]; then
+              FILES+=("$file")
+            fi
+          done
+
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "::error::No build artifacts found in ./downloaded-artifacts. Aborting tag and release creation."
+            exit 1
+          fi
+
+          echo "Found ${#FILES[@]} artifact(s) ready for release:"
+          printf '%s\n' "${FILES[@]}"
+
+      - name: Prepare Release Metadata
+        run: |
+          NEW_TAG=$(date +%s)
+          TIME=$(date +"%Y-%m-%d %H:%M")
+          echo "NEW_TAG=${NEW_TAG}" >> "$GITHUB_ENV"
+          echo "TIME=${TIME}" >> "$GITHUB_ENV"
+
+          # Fetch commit history only (skip file blobs) for fast version counting
+          git clone --bare --filter=blob:none -b rebase https://github.com/RexxSU/KernelSU.git KernelSU-RexxSU.git
+          KSU_REXXSU_VERSION=$(( $(git -C KernelSU-RexxSU.git rev-list --count HEAD) + 30000 - 82 ))
+
+          git clone --bare --filter=blob:none -b main https://github.com/Baka-SU/BakaSU.git KernelSU-BakaSU.git
+          KSU_BAKASU_VERSION=$(( $(git -C KernelSU-BakaSU.git rev-list --count HEAD) + 30000 + 700 ))
+
+          cat <<EOF > release_notes.md
+          ${RELEASE_NOTES}
+          [KernelSU-RexxSU](https://github.com/RexxSU/KernelSU) Version: ${KSU_REXXSU_VERSION}
+          [KernelSU-BakaSU](https://github.com/Baka-SU/BakaSU) Version: ${KSU_BAKASU_VERSION}
+          EOF
+
+      - name: Create Tag, GitHub Release, and Upload Assets
+        run: |
+          shopt -s nullglob
+          FILES=()
+          for file in ./downloaded-artifacts/*; do
+            if [ -f "$file" ]; then
+              FILES+=("$file")
+            fi
+          done
+
+          gh release create "$NEW_TAG" "${FILES[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "${RELEASE_NAME} ${TIME}" \
+            --notes-file release_notes.md
+
+          echo "GitHub release created with the following files:"
+          printf '%s\n' "${FILES[@]}"
