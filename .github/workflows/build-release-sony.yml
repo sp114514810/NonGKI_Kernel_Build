@@ -42,16 +42,16 @@ jobs:
 
         | Device Name | Codename | Kernel | System | Android | Method | KernelSU | SUSFS | Re:Kernel | BBG | NoMount |
         |----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|
-        | Sony Xperia XZ2 | akari | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia XZ2 Compact | xz2c | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia XZ2 Premium | aurora | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia XZ3 | akatsuki | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia XA2 | pioneer | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia XA2 Plus | voyager | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia XA2 Ultra | discovery | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia 10 | kirin | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia 1 II | pdx203 | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
-        | Sony Xperia 5 II | pdx206 | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ❌ |
+        | Sony Xperia XZ2 | akari | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia XZ2 Compact | xz2c | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia XZ2 Premium | aurora | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia XZ3 | akatsuki | 4.9 | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia XA2 | pioneer | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia XA2 Plus | voyager | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia XA2 Ultra | discovery | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia 10 | kirin | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia 1 II | pdx203 | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
+        | Sony Xperia 5 II | pdx206 | 4.19 | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | ❌ | ✅ | ✅ |
 
         - Specific device information: [Supported List](Supported_list.md).
         - The KernelSU version is for reference only. It is normal for the KernelSU version embedded in SUSFS to be lower.
