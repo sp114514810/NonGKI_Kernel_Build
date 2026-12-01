@@ -19,16 +19,16 @@
 | Xiaomi Redmi K30 Ultra | All | cezanne | [4.14/HuaLiMao-AQ/AOSP](https://github.com/HuaLiMao-AQ/android_kernel_xiaomi_mt6873) | AOSP Based | 14 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ✅ | ✅ | ❌ | ❌ | Stable |  
 | Xiaomi Redmi Note 7 | CN | lavender | [4.19/pix106/southwest](https://github.com/pix106/android_kernel_xiaomi_southwest-4.19) | AOSP Based | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ❌ | ❌ | ❌ | Stable |  
 | Xiaomi Redmi Note 11 Pro 5G | INT | veux | [5.4/dereference23/eplus](https://github.com/dereference23/kernel_xiaomi_sm6375) | AOSP Based | 16 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ❌ | ❌ | ❌ | Stable |  
-| Sony Xperia XZ2 | All | akari | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia XZ2 Compact | All | xz2c | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia XZ2 Premium | All | aurora | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia XZ3 | All | akatsuki | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia XA2 | All | pioneer | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia XA2 Plus | All | voyager | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia XA2 Ultra | All | discovery | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia 10 | All | kirin | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia 1 II | All | pdx203 | [4.19/LineageOS/sony_sm8250](https://github.com/LineageOS/android_kernel_sony_sm8250) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
-| Sony Xperia 5 II | All | pdx206 | [4.19/LineageOS/sony_sm8250](https://github.com/LineageOS/android_kernel_sony_sm8250) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ❌ | ❌ | Stable | 
+| Sony Xperia XZ2 | All | akari | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia XZ2 Compact | All | xz2c | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia XZ2 Premium | All | aurora | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia XZ3 | All | akatsuki | [4.9/LineageOS/sony_sdm845](https://github.com/LineageOS/android_kernel_sony_sdm845) | LineageOS 22.2 | 15 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia XA2 | All | pioneer | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia XA2 Plus | All | voyager | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia XA2 Ultra | All | discovery | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia 10 | All | kirin | [4.19/LineageOS/sony_sdm660](https://github.com/LineageOS/android_kernel_sony_sdm660) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia 1 II | All | pdx203 | [4.19/LineageOS/sony_sm8250](https://github.com/LineageOS/android_kernel_sony_sm8250) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
+| Sony Xperia 5 II | All | pdx206 | [4.19/LineageOS/sony_sm8250](https://github.com/LineageOS/android_kernel_sony_sm8250) | LineageOS 24.0 | 17 | AnyKernel3 | BakaSU | ✅ | Inline | ❌ | ❌ | ✅ | ✅ | ❌ | Stable | 
 
 **English**:  
 - The Google Pixel 3a AnyKernel3 build is intended to support both the Pixel 3a and Pixel 3a XL.
