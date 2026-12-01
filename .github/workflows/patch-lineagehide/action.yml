@@ -1,0 +1,29 @@
+name: 'Patch Lineage Hide for Kernel.'
+
+runs:
+  using: 'composite'
+  steps:
+      - name: Patch Lineage Hide
+        if: env.LINEAGE_HIDE_ENABLE == 'true'
+        shell: bash
+        run: |
+          set -e
+          KERNEL_DIR="$GITHUB_WORKSPACE/device_kernel"
+          TMP_DIR="/tmp/Lineage_Hide"
+          REPO_URL="${LINEAGE_HIDE_REPO:-https://github.com/3515615107/Lineage_Hide.git}"
+
+          rm -rf "$TMP_DIR"
+          git clone --depth=1 "$REPO_URL" "$TMP_DIR"
+
+          echo "[+] Applying Lineage_Hide kernel procfs patch..."
+          bash "$TMP_DIR/scripts/patch/add_sus_lineage_hide.sh" "$KERNEL_DIR"
+          bash "$TMP_DIR/scripts/patch/add_sus_lineage_hide.sh" --check "$KERNEL_DIR"
+
+          if [[ "${{ env.LINEAGE_HIDE_SELINUX_PATCH }}" == "true" ]]; then
+            echo "[+] Applying KernelSU selinux_hide hardening patch..."
+            bash "$TMP_DIR/scripts/patch/aosp_selinux_hide.sh" "$KERNEL_DIR"
+            bash "$TMP_DIR/scripts/patch/aosp_selinux_hide.sh" --check "$KERNEL_DIR"
+          fi
+
+          rm -rf "$TMP_DIR"
+          echo "[+] Patched Lineage_Hide for your kernel successfully."
