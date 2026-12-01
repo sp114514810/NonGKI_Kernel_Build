@@ -67,6 +67,8 @@ env:
   NOMOUNT_ENABLE: "false" # if u need NoMount.
   FGETPRIORITY_ENABLE: "false" #if u need hide getpriority.
   VPNHIDE_ENABLE: "false" #if u need hide vpn status.
+  LINEAGE_HIDE_ENABLE: "false" # If u want to hide some LineageOS fingerprints.
+  LINEAGE_HIDE_SELINUX_PATCH: "false" # Set to 'false' if your KernelSU fork does not have selinux_hide.
 
   HOOK_METHOD: "syscall" # Manual hook method -> syscall.
 
@@ -139,6 +141,9 @@ jobs:
 
       - name: 🛜 Patch Kernel of VPNHide
         uses: ./.github/workflows/patch-vpnhide
+
+      - name: 🥷 Patch Kernel of Lineage_Hide
+        uses: ./.github/workflows/patch-lineagehide
 
       - name: 🚀 Build Process
         uses: ./.github/workflows/build-process
