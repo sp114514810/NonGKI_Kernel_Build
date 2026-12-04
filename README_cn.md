@@ -4,13 +4,17 @@
   <a href="README.md">English</a> | 中文说明 | <a href="Supported_list.md">支持列表</a> | <a href="https://github.com/JackA1ltman/NonGKI_Kernel_Build_2nd/wiki">Wiki</a> | <a href="https://t.me/+F6v29fKeXrUyYjI1">Telegram 群组</a>
 </p>
 <p align="center">
-  <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/JackA1ltman/NonGKI_Kernel_Build_2nd/build-release.yml?branch=mainline&style=for-the-badge"> <img alt="GitHub Downloads (all assets, latest release)" src="https://img.shields.io/github/downloads/JackA1ltman/NonGKI_Kernel_Build_2nd/latest/total?style=for-the-badge">
- <img alt="GitHub License" src="https://img.shields.io/github/license/JackA1ltman/NonGKI_Kernel_Build_2nd?style=for-the-badge">
+  <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/sp114514810/NonGKI_Kernel_Build/build-release-sony.yml?branch=mainline&style=for-the-badge"> <img alt="GitHub Downloads (all assets, latest release)" src="https://img.shields.io/github/downloads/sp114514810/NonGKI_Kernel_Build/latest/total?style=for-the-badge">
+ <img alt="GitHub License" src="https://img.shields.io/github/license/sp114514810/NonGKI_Kernel_Build?style=for-the-badge">
 </p>
 
 > [!NOTE]
+>
+> 本仓库主要关注基于 LineageOS 的 Sony Xperia 设备构建。我会定期进行 Rebase，以使相关修改保持与上游同步。其他设备请参考上游仓库及其 Fork。
+
+> [!NOTE]
 > **版本：2.0**  
-> **获取示例：[sample](https://github.com/JackA1ltman/NonGKI_Kernel_Build_2nd/tree/sample)**
+> **获取示例：[sample](https://github.com/sp114514810/NonGKI_Kernel_Build/tree/sample)**
 
 ### 简介
 
