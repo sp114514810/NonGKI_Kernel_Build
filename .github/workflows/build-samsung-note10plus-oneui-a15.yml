@@ -88,6 +88,7 @@ env:
   MERGE_CONFIG_FILES: "d2s.config"
 
   FREE_MORE_SPACE: "false" # if u want get more space, enabled it.
+  ADD_SWAP: "false" # if u want get extre 4G swap, enabled it. (fixes silent OOM kills during LTO vmlinux.o linking).
 
 jobs:
   build-kernel:
